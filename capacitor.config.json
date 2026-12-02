@@ -1,0 +1,9 @@
+{
+  "appId": "com.study.industrialcrossword",
+  "appName": "산업기사 낱말퍼즐",
+  "webDir": "www",
+  "backgroundColor": "#111111",
+  "android": {
+    "backgroundColor": "#111111"
+  }
+}

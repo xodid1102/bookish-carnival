@@ -1,0 +1,17 @@
+{
+  "name": "산업기사 낱말퍼즐",
+  "short_name": "낱말퍼즐",
+  "description": "위험물·가스·산업안전·에너지관리·대기환경·공조냉동 산업기사 필기 용어를 십자 낱말퍼즐로 공부하는 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

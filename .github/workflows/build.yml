@@ -1,0 +1,55 @@
+name: 앱 빌드
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  android-apk:
+    name: 안드로이드 APK 만들기
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: 패키지 설치
+        run: npm ci
+      - name: 웹 파일을 안드로이드 프로젝트로 복사
+        run: npx cap sync android
+      - name: APK 빌드
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: APK 올리기
+        uses: actions/upload-artifact@v4
+        with:
+          name: 산업기사-낱말퍼즐-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  web-app:
+    name: 웹 앱(설치형) 배포
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+      - id: deploy
+        uses: actions/deploy-pages@v4
